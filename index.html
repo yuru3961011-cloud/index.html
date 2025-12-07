@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>問卷隨機入口</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding-top: 50px;
+            background-color: #f4f4f9;
+            color: #333;
+        }
+        h1 {
+            color: #0056b3;
+            margin-bottom: 20px;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            max-width: 400px;
+            margin: 0 auto;
+        }
+        a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>正在為您隨機分配問卷...</h1>
+        <p>如果頁面沒有自動跳轉，請點擊：<a id="redirectLink" href="#">這裡</a></p>
+    </div>
+
+    <script>
+        // 定義您的四個 Google 表單網址
+        const urls = [
+            "https://forms.gle/z3jgpjXKXK92tpqt9",
+            "https://forms.gle/qCNZmdYAaafY3YLt6",
+            "https://forms.gle/uptYeWUx6p4G7DC8A",
+            "https://forms.gle/dWFnq8wcxioExrNu8"
+        ];
+
+        // 1. 產生一個隨機索引
+        const randomIndex = Math.floor(Math.random() * urls.length);
+
+        // 2. 取得隨機選中的網址
+        const randomUrl = urls[randomIndex];
+
+        // 3. 將手動連結設定為隨機網址
+        document.getElementById('redirectLink').href = randomUrl;
+
+        // 4. 執行自動重新導向
+        // 使用 replace() 以避免跳轉頁面被存入瀏覽器歷史，防止使用者按「上一頁」時無限循環
+        window.location.replace(randomUrl); 
+    </script>
+</body>
+</html>
